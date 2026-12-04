@@ -1,7 +1,7 @@
 name: Startplatz-Check
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test_mail:
@@ -11,6 +11,11 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: startplatz-check
+  cancel-in-progress: false
+
 
 jobs:
   check:
